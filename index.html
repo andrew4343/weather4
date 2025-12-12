@@ -1,145 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>The Villages — Live Weather</title>
+<title>The Villages Live Weather</title>
 <style>
-  :root{
-    --bg-a:#0f1724;
-    --bg-b:#07263a;
-    --card-a:#0f3b5a;
-    --card-b:#0fb2a3;
-    --accent:#ffd166;
-    --glass: rgba(255,255,255,0.06);
-    --muted: rgba(255,255,255,0.85);
+  body {
+    margin: 0;
+    background: #071a2f;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
   }
-  html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;background:linear-gradient(180deg,var(--bg-a),var(--bg-b));-webkit-font-smoothing:antialiased;color:#fff}
-  .wrap{display:flex;align-items:center;justify-content:center;height:100%;padding:18px;box-sizing:border-box}
-  .card{
-    width:100%;
-    max-width:520px;
-    padding:20px;
-    border-radius:18px;
-    background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
-    box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
-    display:grid;
-    grid-template-columns: 124px 1fr;
-    gap:16px;
-    align-items:center;
-  }
-
-  /* Icon block */
-  .icon-wrap{
-    width:124px;
-    height:124px;
-    border-radius:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background: linear-gradient(135deg,#1e90ff55, #7be49533);
+  .weather {
+    text-align: center;
+    background: linear-gradient(135deg, #0f3b5a, #22c1c3);
+    padding: 22px 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 380px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.4);
   }
-  .icon-svg{width:88px;height:88px;filter: drop-shadow(0 6px 16px rgba(0,0,0,0.45));}
-
-  /* Info block */
-  .info{
-    display:flex;
-    flex-direction:column;
-    gap:4px;
+  .temp {
+    font-size: 78px;
+    font-weight: 900;
+    margin: 0;
   }
-  .location{
-    font-size:18px;font-weight:800;letter-spacing:0.2px;color:var(--muted);
+  .loc {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
   }
-  .temp{
-    font-size:64px;font-weight:900;line-height:1;
-    text-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  .desc {
+    font-size: 20px;
+    margin-top: 4px;
   }
-  .cond{
-    font-size:20px;font-weight:700;opacity:0.95;
+  .meta {
+    font-size: 15px;
+    margin-top: 8px;
   }
-  .meta-row{display:flex;gap:12px;align-items:center;margin-top:6px}
-  .pill{background:var(--glass);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;backdrop-filter: blur(4px)}
-  .small{font-size:13px;opacity:0.92}
-
-  .footer{
-    grid-column: 1 / -1;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:10px;
-    gap:12px;
-  }
-  .updated{font-size:13px;opacity:0.85}
-  .credit{font-size:12px;opacity:0.7}
-
-  @media (max-width:480px){
-    .card{grid-template-columns:1fr; max-width:420px; padding:16px}
-    .icon-wrap{width:96px;height:96px;margin:0 auto}
-    .temp{font-size:48px;text-align:center}
-    .info{text-align:center}
-    .footer{flex-direction:column;align-items:center}
+  .small {
+    opacity: 0.85;
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <div class="card" role="group" aria-label="Live weather for The Villages Florida">
-    <div class="icon-wrap" id="iconWrap" aria-hidden="true">
-      <!-- SVG icon injected here -->
-      <svg class="icon-svg" id="weatherIcon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- default icon (sun) -->
-        <g fill="none" stroke="#FFDC73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="32" cy="28" r="8" fill="#FFD873" stroke="#FFD873"/>
-          <g stroke="#FFD873">
-            <path d="M32 10v4"/>
-            <path d="M32 44v4"/>
-            <path d="M16 28h4"/>
-            <path d="M44 28h4"/>
-            <path d="M20 16l2.8 2.8"/>
-            <path d="M41.2 39.2L44 42"/>
-            <path d="M20 40l2.8-2.8"/>
-            <path d="M41.2 24.8L44 22"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <div class="info">
-      <div class="location" id="locLabel">The Villages, FL</div>
-      <div class="temp" id="tempLabel">--°</div>
-      <div class="cond" id="condLabel">Loading…</div>
-
-      <div class="meta-row">
-        <div class="pill small" id="feels">Feels: —</div>
-        <div class="pill small" id="wind">Wind: —</div>
-        <div class="pill small" id="hum">Humidity: —</div>
-      </div>
-    </div>
-
-    <div class="footer">
-      <div class="updated" id="updatedLabel">Updated: —</div>
-      <div class="credit">Data: Open-Meteo • The Villages, FL</div>
-    </div>
-  </div>
+<div class="weather">
+  <div class="loc">The Villages, FL</div>
+  <div id="temp" class="temp">--°</div>
+  <div id="desc" class="desc">Loading…</div>
+  <div class="meta small" id="feels">Feels: —</div>
+  <div class="meta small" id="wind">Wind: —</div>
+  <div class="meta small" id="hum">Humidity: —</div>
+  <div class="meta small" id="updated">Updated: —</div>
 </div>
 
 <script>
-/*
-  Live weather widget for The Villages, FL
-  - Uses Open-Meteo (no API key)
-  - Latitude / longitude set for The Villages (approx)
-  - Updates every 5 minutes (300000 ms)
-*/
+async function fetchWeather() {
+  try {
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=28.927&longitude=-81.972&current_weather=true&timezone=auto";
+    const resp = await fetch(url);
+    const data = await resp.json();
+    const w = data.current_weather;
 
-const LAT = 28.927;   // The Villages lat
-const LON = -81.972;  // The Villages lon
-const UPDATE_MS = 300000; // 5 minutes
+    const tempF = Math.round((w.temperature * 9/5) + 32);
+    const code = w.weathercode;
+    const windMph = Math.round(w.windspeed * 2.23694);
 
-const el = {
-  temp: document.getElementById('tempLabel'),
-  cond: document.getElementById('condLabel'),
-  feels: document.getElementById('feels'),
-  wind: document.getElementById('wind'),
-  hum: document.getElementById('hum'),
+    const descMap = {
+      0: "Clear ☀️",
+      1: "Mainly Clear 🌤️",
+      2: "Partly Cloudy ⛅",
+      3: "Cloudy ☁️",
+      45: "Fog 🌫️",
+      48: "Fog 🌁",
+      51: "Light Drizzle 🌦️",
+      61: "Light Rain 🌧️",
+      63: "Rain 🌧️",
+      65: "Heavy Rain ⛈️",
+      80: "Showers 🌦️",
+      95: "Thunderstorm ⛈️"
+    };
+
+    document.getElementById("temp").textContent = tempF + "°";
+    document.getElementById("desc").textContent = descMap[code] || "Weather";
+    document.getElementById("feels").textContent = "Feels: " + tempF + "°F";
+    document.getElementById("wind").textContent = "Wind: " + windMph + " mph";
+    document.getElementById("hum").textContent = "Humidity: --%";
+    document.getElementById("updated").textContent = "Updated: " + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  } catch (e) {
+    document.getElementById("desc").textContent = "Error loading";
+    document.getElementById("updated").textContent = "Updated: —";
+  }
+}
+
+// first load and then auto-refresh
+fetchWeather();
+setInterval(fetchWeather, 300000); // every 5 min
+</script>
+
+</body>
+</html>
